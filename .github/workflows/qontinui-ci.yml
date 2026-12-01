@@ -160,7 +160,13 @@ jobs:
           cd "$GITHUB_WORKSPACE/.."
           # Unpinned on purpose: the inspector tracks runner main (it uses runner APIs such as AccessibilityManager::has_native_events as they land there).
           git clone --depth 1 https://github.com/qontinui/qontinui-runner.git
-          git clone --depth 1 https://github.com/qontinui/qontinui-schemas.git
+          # Schemas must be the commit the runner itself builds against (its
+          # .github/sibling-pins.conf), not schemas main: main can delete types
+          # the runner still registers (schema_export.rs), which fails E0425.
+          SCHEMAS_SHA=$(awk '$1=="qontinui/qontinui-schemas"{print $2}' qontinui-runner/.github/sibling-pins.conf)
+          test -n "$SCHEMAS_SHA"
+          git clone https://github.com/qontinui/qontinui-schemas.git
+          git -C qontinui-schemas checkout --detach "$SCHEMAS_SHA"
         shell: bash
 
       # Pinned to match qontinui-runner/rust-toolchain.toml. That file governs
