@@ -116,6 +116,10 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
+  # qontinui-runner's build.rs refuses to build unless this is set; cargo here starts
+  # outside the runner checkout, so its .cargo/config.toml pin is not read. Keep in
+  # step with the pin in qontinui-runner/.cargo/config.toml.
+  POSTGRESQL_VERSION: '=18.6.0'
 
 jobs:
   build:
