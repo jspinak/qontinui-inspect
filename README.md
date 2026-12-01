@@ -5,6 +5,9 @@ Identify UI elements (role, automation ID, bounds, state) in Windows/Linux/macOS
 apps while authoring automation specs. Parity with FlaUInspect's hover and focus
 modes, plus three-state highlighting to validate qontinui selector round-trips.
 
+> **Where this fits.** Qontinui is a **software factory**: AI agents develop software autonomously and in parallel against a **digital twin of the software-development process**, built on a mathematical model of that process (observation space, transitions, effects, verification credibility — formalised in [`qontinui-research`](https://github.com/qontinui/qontinui-research)) and governed by served policy, gates and evidence. It *started* as model-based GUI automation ([Spinak 2025, *Model-Based GUI Automation*, SoSyM](https://link.springer.com/article/10.1007/s10270-025-01319-9)); that is its origin, not its focus, and [`qontinui`](https://github.com/qontinui/qontinui) is the only repo that still does GUI automation. `qontinui-inspect` comes from that GUI-automation origin: it is an authoring aid for the runner's `native_accessibility` workflow steps, built on the runner's accessibility library. It is an actively maintained developer tool (fixes and dependency updates through 2026-11); it does not itself feed the software-factory twin.
+
+
 ## Status
 
 Phase 4 of plan `scout-2026-04-16-native-accessibility-expansion`
